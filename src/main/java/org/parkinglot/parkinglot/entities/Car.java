@@ -1,6 +1,8 @@
 package org.parkinglot.parkinglot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "car")
@@ -10,14 +12,19 @@ public class Car {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "parking_spot")
+    @NotNull
+    @Size(min = 3, max = 100)
+    @Column(name = "parking_spot", unique = true, nullable = false, length = 100)
     private String parkingSpot;
 
-    @Column(name = "license_plate")
+    @NotNull
+    @Size(min = 3, max = 100)
+    @Column(name = "license_plate", unique = true, nullable = false, length = 100)
     private String licensePlate;
 
+    @NotNull
     @ManyToOne
-    @JoinColumn(name = "owner_id")
+    @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
 
     public User getOwner() {
@@ -62,5 +69,4 @@ public class Car {
     public void setPhoto(CarPhoto photo) {
         this.photo = photo;
     }
-
 }

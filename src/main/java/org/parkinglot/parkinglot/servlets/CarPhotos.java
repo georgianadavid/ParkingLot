@@ -1,4 +1,4 @@
-package org.parkinglot.parkinglot;
+package org.parkinglot.parkinglot.servlets;
 
 import jakarta.inject.Inject;
 import jakarta.servlet.*;
