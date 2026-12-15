@@ -41,7 +41,8 @@ public class CarsBean {
                     car.getId(),
                     car.getLicensePlate(),
                     car.getParkingSpot(),
-                    car.getOwner().getUsername()
+                    car.getOwner().getUsername(),
+                    car.getPhoto() != null
             );
             carDtos.add(carDto);
         }
@@ -72,7 +73,8 @@ public class CarsBean {
                     car.getId(),
                     car.getLicensePlate(),
                     car.getParkingSpot(),
-                    car.getOwner().getUsername()
+                    car.getOwner().getUsername(),
+                    car.getPhoto() != null
             );
         } catch (Exception ex) {
             throw new EJBException(ex);
